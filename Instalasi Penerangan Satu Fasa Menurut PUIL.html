@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalasi Penerangan Satu Fasa Menurut PUIL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e4;--surf:#fffdf6;--ink:#14213d;--mute:#5b6478;--line:#d9d1ba;--acc:#f2b705;--acc-ink:#14213d;--ok:#1f7a4d;--bad:#b3261e;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surf:#161e35;--ink:#f1ecdc;--mute:#9aa3ba;--line:#2a3555;--acc:#f2b705;--acc-ink:#14213d;--ok:#4cc38a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--surf:#161e35;--ink:#f1ecdc;--mute:#9aa3ba;--line:#2a3555;--acc:#f2b705;--acc-ink:#14213d;--ok:#4cc38a;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Bricolage Grotesque",system-ui,sans-serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav a{font:500 13px "IBM Plex Mono",monospace;color:var(--ink);text-decoration:none;padding:6px 10px;border:1px solid transparent;white-space:nowrap}
+nav a:hover,nav a.on{border-color:var(--ink);background:var(--acc);color:var(--acc-ink)}
+nav button{margin-left:auto;font:500 13px "IBM Plex Mono",monospace;background:none;border:1px solid var(--ink);color:var(--ink);padding:5px 9px;cursor:pointer}
+main{max-width:920px;margin:0 auto;padding:0 18px 80px}
+header{padding:64px 0 40px}
+header .tag{display:inline-block;background:var(--ink);color:var(--bg);padding:3px 10px;font-size:13px}
+h1{font-size:clamp(38px,8vw,76px);line-height:.98;margin:18px 0;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;background:var(--acc);color:var(--acc-ink);padding:0 .12em}
+header p{max-width:60ch;color:var(--mute);font-size:19px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{border:1px solid var(--ink);padding:3px 10px;font-size:13px;background:var(--surf)}
+section{padding:44px 0 8px}
+h2{font-size:clamp(26px,4.5vw,38px);margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+h2 .n{font:500 14px "IBM Plex Mono",monospace;display:block;color:var(--mute);margin-bottom:4px}
+.card{background:var(--surf);border:2px solid var(--ink);padding:20px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card{margin:0;box-shadow:4px 4px 0 var(--ink)}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--mute)}
+.big{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button,.btn{font:500 14px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:var(--surf);color:var(--ink);padding:8px 14px;cursor:pointer}
+.tabs button[aria-pressed="true"],.btn.pri{background:var(--acc);color:var(--acc-ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font:500 13px "IBM Plex Mono",monospace}
+.wrap{overflow-x:auto}
+select,input[type=search]{font:500 16px "IBM Plex Mono",monospace;padding:9px;border:2px solid var(--ink);background:var(--surf);color:var(--ink);width:100%;max-width:340px}
+.dial{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.dial .v{font:800 56px/1 "Bricolage Grotesque";background:var(--acc);color:var(--acc-ink);padding:8px 16px;border:2px solid var(--ink)}
+.bar{height:14px;border:2px solid var(--ink);background:var(--surf);margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+details{border:2px solid var(--ink);background:var(--surf);margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font:500 20px "IBM Plex Mono",monospace}
+details[open] summary::after{content:"−"}
+details[open] summary{background:var(--acc);color:var(--acc-ink)}
+details div{padding:4px 16px 16px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:center}
+.tri{width:100%;max-width:300px;margin:auto;display:block}
+.q{margin:18px 0}
+.q p{font-weight:700;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:10px 12px;margin:6px 0;border:2px solid var(--ink);background:var(--surf);color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.fb{font-size:14px;color:var(--mute);margin-top:4px;min-height:1px}
+.video{aspect-ratio:16/9;width:100%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:var(--surf);text-decoration:none;color:var(--ink);font-weight:700;flex-direction:column;gap:4px}
+.video:hover{background:var(--acc);color:var(--acc-ink)}
+ul.c{padding-left:20px}ul.c li{margin:6px 0}
+h2{border-left:8px solid var(--acc);padding-left:14px}
+h2 .n{display:inline-block;background:var(--ink);color:var(--bg);padding:1px 10px;margin-bottom:8px}
+.card,details,.opt,.chip{transition:transform .2s,box-shadow .2s}
+.grid .card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.tape{height:16px;margin-top:34px;border:2px solid var(--ink);background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,var(--ink) 14px 28px)}
+.hero-lamp{max-width:520px;margin-top:30px}
+.hero-lamp svg{width:100%;display:block}
+.hero-lamp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+body.lit .hero-lamp{box-shadow:0 0 0 3px var(--acc),5px 5px 0 var(--ink)}
+.wire{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.wire.on{stroke:#e8a200;stroke-dasharray:10 8;animation:fl .5s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-18}}
+#bulb{fill:var(--surf);stroke:var(--ink);stroke-width:3;transition:fill .3s}
+#bulb.on{fill:#ffd23f;filter:drop-shadow(0 0 16px #ffd23f)}
+#lev{cursor:pointer}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.chip{font:500 14px "IBM Plex Mono",monospace;border:2px solid var(--ink);padding:8px 12px;background:var(--surf);color:var(--ink);cursor:pointer}
+.chip.pln{border-bottom:7px solid #3a86ff}.chip.kon{border-bottom:7px solid var(--acc)}
+.chip.on{background:var(--acc);color:var(--acc-ink);transform:translateY(-5px)}
+.arr{color:var(--mute);font-family:"IBM Plex Mono",monospace}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.wire.on{animation:none}html{scroll-behavior:auto}}
+footer{border-top:2px solid var(--ink);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#puil">PUIL</a><a href="#syarat">Syarat</a><a href="#app">APP &amp; MCB</a><a href="#notasi">Notasi</a><a href="#komponen">Komponen</a><a href="#video">Video</a><a href="#kuis">Kuis</a>
+<button id="theme" aria-label="Ganti tema">◐ tema</button>
+</nav>
+<main>
+<header>
+<span class="tag mono">Instalasi Tenaga Listrik · Kelas XI · Fase F</span>
+<h1>Instalasi Penerangan <em>Satu Fasa</em> Menurut PUIL</h1>
+<p>Belajar aturan, syarat, perlengkapan, dan simbol instalasi listrik rumah tangga agar aman, andal, dan hemat.</p>
+<div class="meta mono"><span>SMK Negeri 1 Madiun</span><span>3 pertemuan × 5 JP</span><span>Modul: Adam Kusnianto</span></div>
+<div class="card hero-lamp">
+<p class="big" style="margin-bottom:6px">Coba sendiri: klik saklar untuk menutup sirkuit</p>
+<svg viewBox="0 0 360 190" role="img" aria-label="Rangkaian sumber 220 V, saklar, dan lampu"><path class="wire" id="w1" d="M40 66V30H120M170 30H300V80M300 140V165H40V134"/><rect x="22" y="66" width="36" height="68" fill="var(--surf)" stroke="var(--ink)" stroke-width="3"/><text x="40" y="105" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink)">220V</text><line id="lev" x1="120" y1="30" x2="168" y2="6" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="30" r="6" fill="var(--ink)"/><circle cx="170" cy="30" r="6" fill="var(--ink)"/><circle id="bulb" cx="300" cy="110" r="30"/><path d="M288 118l6-12 6 12 6-12 6 12" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="70" y="20" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink)">FASA</text><text x="150" y="184" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink)">NETRAL</text></svg>
+<div class="row mono"><button id="sw" class="btn pri">Nyalakan saklar</button><span id="swt">Sirkuit terbuka: arus tidak mengalir</span></div>
+</div>
+<div class="tape"></div>
+</header>
+
+<section id="puil">
+<h2><span class="n">01</span>Apa itu PUIL?</h2>
+<div class="card">
+<p style="color:var(--ink)">PUIL (Peraturan Umum Instalasi Listrik) adalah peraturan berisi persyaratan wajib sebagai pedoman pemasangan dan pemeliharaan instalasi listrik. Versi terbaru yang dipakai: <b>PUIL 2011</b>.</p>
+</div>
+<p class="big">Tujuan PUIL — klik untuk membuka</p>
+<details><summary>Melindungi manusia</summary><div>Dari bahaya sentuhan dan kejutan arus listrik.</div></details>
+<details><summary>Keamanan instalasi dan peralatan</summary><div>Instalasi dan peralatan listrik harus terjamin aman digunakan.</div></details>
+<details><summary>Mencegah kebakaran</summary><div>Menjaga gedung beserta isinya dari bahaya kebakaran akibat gangguan listrik.</div></details>
+<details><summary>Ketenagaan listrik aman dan efisien</summary><div>Menjaga pasokan listrik tetap aman dan efisien.</div></details>
+<p class="big" style="margin-top:22px">Ketentuan lain yang wajib dipenuhi</p>
+<ul class="c">
+<li>Setiap instalasi harus punya rencana instalasi yang disetujui.</li>
+<li>Dirancang, dipasang, dan dipelihara agar tidak menimbulkan bahaya kebakaran.</li>
+<li>Peralatan memenuhi standar: tanda pengenal jelas, berfungsi baik, sesuai penggunaan, tidak dibebani melebihi kemampuan.</li>
+<li>Dilengkapi proteksi: kejut listrik, thermal, arus lebih, dan tegangan lebih.</li>
+<li>Instalasi baru atau yang diubah wajib diperiksa dan diuji sebelum dioperasikan, lalu diberi sertifikat.</li>
+<li>Perencana, pemasang, dan pemeriksa harus berizin dan kompeten.</li>
+</ul>
+<div class="card"><h3>Tanda LMK</h3><p>Peralatan listrik diuji oleh Lembaga Masalah Kelistrikan (LMK). Yang mutunya disetujui boleh memakai tanda LMK; pada kabel berselubung PVC, tandanya dibuat timbul di selubung luar.</p></div>
+</section>
+
+<section id="syarat">
+<h2><span class="n">02</span>Tiga Syarat Instalasi Listrik</h2>
+<p>Porsi ketiganya sama pentingnya, tidak ada yang boleh diabaikan.</p>
+<div class="cols">
+<svg class="tri" viewBox="0 0 220 220" role="img" aria-label="Diagram lingkaran tiga syarat, masing-masing sepertiga">
+<g stroke="var(--ink)" stroke-width="3" id="pie"></g>
+<circle cx="110" cy="110" r="34" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+<text x="110" y="115" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--ink)">PUIL</text>
+</svg>
+<div id="syaratTabs">
+<div class="tabs" role="group" aria-label="Pilih syarat"></div>
+<div class="card" id="syaratBody" style="margin:0"></div>
+</div>
+</div>
+</section>
+
+<section id="app">
+<h2><span class="n">03</span>Instalasi Satu Fasa, APP, dan MCB</h2>
+<div class="card"><p style="color:var(--ink)">Instalasi penerangan satu fasa memakai <b>2 kawat penghantar</b>: 1 fasa + 1 netral, untuk konsumen rumah tangga dengan tegangan <b>220 V</b>.</p></div>
+<p>Batas tanggung jawab PLN hanya sampai <b>APP</b> (KWH meter + pembatas) dan <b>MCB</b>. PHB dan instalasi selebihnya tanggung jawab konsumen.</p>
+<div class="grid">
+<div class="card"><h3>KWH meter</h3><p>Mencatat energi listrik yang terpakai.</p></div>
+<div class="card"><h3>MCB (PSM)</h3><p>Bekerja dengan prinsip bimetal; memutus saat beban lebih dan hubung singkat.</p></div>
+</div>
+
+<h3 style="margin-top:30px">Alur listrik dari PLN ke lampu</h3>
+<p class="big">Garis biru: tanggung jawab PLN. Garis kuning: tanggung jawab konsumen.</p>
+<div class="flow" id="flow"></div>
+<div class="card" id="flowBody"></div>
+<button class="btn pri" id="flowGo">▶ Jalankan arus</button>
+<h3 style="margin-top:30px">Bandingkan KWH meter</h3>
+<div class="tabs" id="kwhTabs"></div>
+<div class="card" id="kwhBody"></div>
+
+<h3 style="margin-top:30px">Kalkulator: daya ke MCB</h3>
+<label class="big" for="daya">Pilih daya terpasang</label><br>
+<select id="daya"></select>
+<div class="dial"><div class="v mono" id="mcbV">2 A</div><p id="mcbN" style="max-width:40ch;margin:0"></p></div>
+<p class="big" style="margin-top:16px">Daya terlalu rendah membuat MCB sering turun dan dapat merusak peralatan. Daya terlalu tinggi membuat tagihan boros.</p>
+<details><summary>Syarat pemasangan KWH meter</summary><div><ul class="c">
+<li>Sesuai paket yang dipesan pelanggan.</li>
+<li>Pakai terminal bila bahan kabel berbeda (misal aluminium dengan tembaga).</li>
+<li>Sudah ditera/diuji dan disegel resmi.</li>
+<li>Tersedia terminal pembumian pada bagian konduktor terbuka.</li>
+<li>Dipasang di tempat yang mudah dilihat dan dijangkau.</li>
+</ul></div></details>
+</section>
+
+<section id="notasi">
+<h2><span class="n">04</span>Notasi Nama dan Simbol</h2>
+<p>Gambar instalasi memakai simbol baku (IEC) agar semua pembaca punya persepsi yang sama saat perbaikan atau perluasan.</p>
+<input type="search" id="cari" placeholder="Cari huruf atau komponen…" aria-label="Cari notasi">
+<div class="wrap" style="margin-top:12px"><table><thead><tr><th>Notasi</th><th>Nama</th><th>Contoh</th></tr></thead><tbody id="notBody"></tbody></table></div>
+<div class="card"><p style="color:var(--ink)">Huruf awal diikuti indeks angka urut. <b>S1, S2, S3</b> dan <b>L1, L2, L3</b> berarti rangkaian punya 3 saklar dan 3 lampu.</p></div>
+<details><summary>Simbol hantaran dan lampu</summary><div><ul class="c">
+<li>Hantaran fasa, netral, dan pentanahan (pengawatan)</li>
+<li>Pengawatan dalam pipa; menuju ke atas atau ke bawah</li>
+<li>PHB dengan 5 pipa</li>
+<li>Lampu, lampu dinding tetap, kelompok 3 lampu 40 W, lampu floresen</li>
+<li>Kotak cabang tiga</li>
+</ul></div></details>
+</section>
+
+<section id="komponen">
+<h2><span class="n">05</span>Komponen Instalasi</h2>
+<p>Klik tiap komponen untuk melihat fungsinya.</p>
+<div id="komp"></div>
+</section>
+
+<section id="video">
+<h2><span class="n">06</span>Video Pembelajaran</h2>
+<div class="grid">
+<a class="video" href="https://www.youtube.com/watch?v=mxO7gmqEMc4" target="_blank" rel="noopener"><span class="mono">Pertemuan 1</span>Instalasi satu fasa sesuai PUIL ↗</a>
+<a class="video" href="https://www.youtube.com/watch?v=CASXJ6uwHVk" target="_blank" rel="noopener"><span class="mono">Pertemuan 2</span>Komponen instalasi penerangan ↗</a>
+<a class="video" href="https://www.youtube.com/watch?v=2ZTQvNUaxhc" target="_blank" rel="noopener"><span class="mono">Pertemuan 3</span>Jumlah bahan dan biaya ↗</a>
+</div>
+</section>
+
+<section id="kuis">
+<h2><span class="n">07</span>Kuis Cepat</h2>
+<div class="bar"><i id="prog"></i></div>
+<p class="mono" id="skor">Skor: 0 / 0</p>
+<div id="quiz"></div>
+<button class="btn pri" id="reset">Ulangi kuis</button>
+<h3 style="margin-top:36px">Kesimpulan</h3>
+<ul class="c">
+<li>PUIL memuat persyaratan wajib pemasangan dan pemeliharaan instalasi listrik.</li>
+<li>Tiga syarat: ekonomis, keamanan, keandalan, semuanya sama penting.</li>
+<li>PLN bertanggung jawab sampai APP dan MCB; PHB dan instalasi tanggung jawab konsumen.</li>
+<li>KWH meter mencatat energi, MCB membatasi arus dan mengamankan rangkaian.</li>
+<li>Notasi dan simbol baku menyamakan persepsi pembaca gambar teknik.</li>
+</ul>
+</section>
+<footer class="mono">Berdasarkan modul ajar Instalasi Tenaga Listrik, SMK Negeri 1 Madiun. Materi 2 pada modul masih berlanjut; halaman ini akan dilengkapi.</footer>
+</main>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+document.documentElement.classList.add("js");
+var on=false;
+function lamp(){on=!on;$("#w1").classList.toggle("on",on);$("#bulb").classList.toggle("on",on);$("#lev").setAttribute("x2",on?170:168);$("#lev").setAttribute("y2",on?30:6);document.body.classList.toggle("lit",on);$("#sw").textContent=on?"Matikan saklar":"Nyalakan saklar";$("#swt").textContent=on?"Sirkuit tertutup: arus mengalir, lampu menyala":"Sirkuit terbuka: arus tidak mengalir"}
+$("#sw").onclick=lamp;$("#lev").onclick=lamp;
+var F=[["Jaringan PLN","pln","Gardu dan jaringan PLN menyalurkan listrik ke rumah."],["SMP","pln","Saluran Masuk Pelayanan: kabel yang masuk ke KWH meter pelanggan."],["KWH meter","pln","Mencatat energi listrik yang dipakai. Bagian dari APP milik PLN."],["MCB","pln","Membatasi arus dan memutus saat beban lebih atau hubung singkat."],["PHB","kon","Tempat pengaman instalasi rumah. Mulai di sini menjadi tanggung jawab konsumen."],["Saklar","kon","Menyambung atau memutus aliran listrik ke lampu."],["Lampu","kon","Beban penerangan yang bekerja pada tegangan 220 V."]];
+var fl=$("#flow"),chips=[],tm=null;
+F.forEach(function(f,i){var b=document.createElement("button");b.className="chip "+f[1];b.textContent=f[0];b.onclick=function(){clearInterval(tm);fs(i)};fl.appendChild(b);chips.push(b);if(i<F.length-1){var a=document.createElement("span");a.className="arr";a.textContent="→";fl.appendChild(a)}});
+function fs(i){chips.forEach(function(c,j){c.classList.toggle("on",j===i)});$("#flowBody").innerHTML="<h3>"+F[i][0]+"</h3><p style='color:var(--ink)'>"+F[i][2]+"</p>"}
+fs(0);
+$("#flowGo").onclick=function(){clearInterval(tm);var i=0;fs(0);tm=setInterval(function(){i++;if(i>=F.length){clearInterval(tm);return}fs(i)},1000)};
+var rv=document.querySelectorAll("section > *");
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}})},{threshold:.08});
+rv.forEach(function(el){el.classList.add("rv");io2.observe(el)});
+// tema
+var root=document.documentElement;
+$("#theme").onclick=function(){var d=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);root.setAttribute("data-theme",d?"light":"dark")};
+// nav aktif
+var links=[].slice.call(document.querySelectorAll("nav a"));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+
+// syarat
+var syarat=[
+["Ekonomis","Harga instalasi, ongkos pasang, dan pemeliharaan semurah mungkin dengan rugi daya serendah mungkin. Rancang sesederhana mungkin. Rugi tegangan: 2% untuk penerangan, 5% untuk tenaga, sehingga keduanya harus dipisah.","#f2b705"],
+["Keamanan","Tidak membahayakan manusia dan benda di sekitarnya dari tegangan lebih, beban lebih, atau hubung singkat. Pasang pengaman yang sesuai: sekring, otomat, atau pemutus berpenggerak relay.","#e4572e"],
+["Keandalan","Kemungkinan aliran listrik terputus sangat kecil. Bila terjadi gangguan, harus mudah dan cepat diatasi atau diperbaiki.","#3a86ff"]];
+var pie=$("#pie"),tb=$("#syaratTabs .tabs");
+syarat.forEach(function(s,i){
+ var a0=i*2*Math.PI/3-Math.PI/2,a1=(i+1)*2*Math.PI/3-Math.PI/2;
+ var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+ p.setAttribute("d","M110 110L"+(110+100*Math.cos(a0))+" "+(110+100*Math.sin(a0))+"A100 100 0 0 1 "+(110+100*Math.cos(a1))+" "+(110+100*Math.sin(a1))+"Z");
+ p.setAttribute("fill",s[2]);p.style.cursor="pointer";p.onclick=function(){pick(i)};pie.appendChild(p);
+ var b=document.createElement("button");b.textContent=s[0];b.onclick=function(){pick(i)};tb.appendChild(b);
+});
+function pick(i){[].forEach.call(tb.children,function(b,j){b.setAttribute("aria-pressed",j===i)});$("#syaratBody").innerHTML="<h3>Syarat "+syarat[i][0].toLowerCase()+"</h3><p style='color:var(--ink)'>"+syarat[i][1]+"</p>"}
+pick(0);
+
+// KWH
+var kwh={"Analog":["Pasca bayar","Perlu dicatat petugas","Listrik tetap hidup bila telat bayar","Bisa menunggak"],"Digital (prabayar)":["Pra bayar","Tidak perlu dicatat petugas","Bisa padam bila token habis dan tidak dicek","Tidak ada tunggakan"]};
+var labs=["Sistem pembayaran","Pencatatan meter","Jika terlambat membayar/mengisi","Penunggakan"];
+var kt=$("#kwhTabs");
+Object.keys(kwh).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;b.onclick=function(){showK(k)};kt.appendChild(b)});
+function showK(k){[].forEach.call(kt.children,function(b){b.setAttribute("aria-pressed",b.textContent===k)});
+ $("#kwhBody").innerHTML="<table><tbody>"+labs.map(function(l,i){return "<tr><th style='width:42%'>"+l+"</th><td>"+kwh[k][i]+"</td></tr>"}).join("")+"</tbody></table>"}
+showK("Analog");
+
+// MCB
+var tabel=[[450,2],[900,4],[1300,6],[2200,10],[3500,16],[4400,20],[5500,25],[7700,35]];
+var sel=$("#daya");
+tabel.forEach(function(r,i){var o=document.createElement("option");o.value=i;o.textContent=r[0]+" VA";sel.appendChild(o)});
+function mcb(){var r=tabel[sel.value];$("#mcbV").textContent=r[1]+" A";$("#mcbN").textContent="Daya "+r[0]+" VA memakai MCB "+r[1]+" A pada KWH meter."}
+sel.onchange=mcb;mcb();
+
+// notasi
+var not=[["F","Pengaman atau proteksi","Sekering, MCB, OL"],["H","Tanda atau peringatan","Lampu tanda, alarm, bel"],["K","Kontaktor","Magnetic contactor"],["L","Lampu","Lampu pijar, lampu TL"],["R","Resistor","—"],["S","Sakelar","Sakelar instalasi, push button"]];
+function drawN(q){q=(q||"").toLowerCase();$("#notBody").innerHTML=not.filter(function(r){return r.join(" ").toLowerCase().indexOf(q)>-1}).map(function(r){return "<tr><td class='mono'><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("")||"<tr><td colspan='3'>Tidak ditemukan.</td></tr>"}
+$("#cari").oninput=function(e){drawN(e.target.value)};drawN();
+
+// komponen
+var komp=[
+["Kabel penghantar","Komponen utama yang mengalirkan tenaga listrik. Jenis kabel disesuaikan tempat pemasangan; ukuran disesuaikan jenis dan besar beban."],
+["Kotak sambung (junction box)","Tempat saluran utama dan cabang disambung. Umum dipakai T-Doos (3 cabang) dan Kruis Doos (4 cabang). Untuk saklar dan stop kontak pasang dalam dipakai Inbouwdoos (1 saluran)."],
+["Pipa instalasi","Pada pasangan luar dengan kabel NYA, pipa merapikan dan melindungi dari hewan pengerat. Pada pasangan dalam, pipa memudahkan penggantian kabel tanpa merusak tembok. Knee 90° dan klem membuat pemasangan rapi."],
+["Saklar","Perangkat penyambung atau pemutus aliran listrik, misalnya untuk lampu. Terdiri dari dua bilah logam yang terhubung (on) atau terpisah (off)."],
+["Kotak pengaman","Tempat pengaman dan awal semua kabel instalasi. Pada rumah kecil umumnya kotak sekring (fuse box) atau kotak MCB."],
+["Stop kontak","Disebut juga kotak kontak atau electric outlet; sumber tenaga listrik untuk TV, setrika, mesin air, kulkas, dan peralatan rumah lain."],
+["Bahan penghantar, isolasi, proteksi, fitting","Komponen pokok lain dalam instalasi. Uraian lengkapnya belum ada di modul."]];
+$("#komp").innerHTML=komp.map(function(k){return "<details><summary>"+k[0]+"</summary><div>"+k[1]+"</div></details>"}).join("");
+
+// kuis
+var Q=[
+["PUIL terbaru yang dipakai adalah…",["PUIL 2000","PUIL 2011","PUIL 2020"],1,"Modul menyebut PUIL 2011."],
+["Kerugian tegangan maksimal pada instalasi penerangan adalah…",["2%","5%","10%"],0,"Penerangan 2%, tenaga 5%, sehingga harus dipisah."],
+["Jumlah kawat pada instalasi penerangan satu fasa adalah…",["1 (fasa)","2 (fasa dan netral)","3 (fasa, netral, tanah)"],1,"1 fasa + 1 netral, tegangan 220 V."],
+["Batas tanggung jawab PLN di rumah tangga adalah sampai…",["APP dan MCB","PHB","Stop kontak"],0,"PHB dan instalasi tanggung jawab konsumen."],
+["Daya 1300 VA menggunakan MCB…",["4 A","6 A","10 A"],1,"Sesuai tabel daya dan MCB."],
+["Huruf notasi untuk sakelar adalah…",["K","L","S"],2,"S = sakelar, L = lampu, K = kontaktor."],
+["Kotak sambung untuk saklar dan stop kontak pasang dalam disebut…",["T-Doos","Kruis Doos","Inbouwdoos"],2,"Inbouwdoos (N Doos) punya 1 saluran cabang."]];
+var score=0,done=0;
+function build(){score=0;done=0;upd();
+ $("#quiz").innerHTML="";
+ Q.forEach(function(q,i){
+  var d=document.createElement("div");d.className="q";
+  d.innerHTML="<p>"+(i+1)+". "+q[0]+"</p>";
+  var fb=document.createElement("div");fb.className="fb";
+  var answered=false;
+  q[1].forEach(function(o,j){
+   var b=document.createElement("button");b.className="opt";b.textContent=o;
+   b.onclick=function(){if(answered)return;answered=true;done++;
+    var bs=d.querySelectorAll(".opt");bs[q[2]].classList.add("ok");
+    if(j===q[2]){score++;fb.textContent="Benar. "+q[3]}else{b.classList.add("bad");fb.textContent="Kurang tepat. "+q[3]}
+    upd()};
+   d.appendChild(b)});
+  d.appendChild(fb);$("#quiz").appendChild(d)})}
+function upd(){$("#skor").textContent="Skor: "+score+" / "+done+(done===Q.length?" (selesai)":"");$("#prog").style.width=(done/Q.length*100)+"%"}
+$("#reset").onclick=build;build();
+})();
+</script>
+</body>
+</html>
